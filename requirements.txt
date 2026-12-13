@@ -19,3 +19,8 @@ CONNECTIONS = [
     (0, 17),                                #palm edge
     ]
 
+# Check if the model file can be retrieved
+if not MODEL_PATH.exists():
+    print("Downloading hand model...")
+    (urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
