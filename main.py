@@ -51,20 +51,23 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
         #runs the model in milliseconds
         result=landmarker.detect_for_video(image, int(time.time() * 1000))
 
-        #Draw results
+        #Draw results???????
         for landmarks, handedness in zip(result.hand_landmarks, result.handedness):
             points = [(int(p.x * w), int(p.y * h)) for p in landmarks]
 
+            #draw line between each pair in CONNECTIONS and a dot at each point
             for a, b in CONNECTIONS:
                 cv2.line(frame, points[a], points[b], (255, 160, 210), 2)
             for point in points:
                 cv2.circle(frame, point, 4, (185, 255, 65), -1)
             
+            #handedness = model's guess for the hand (swap)
             label = handedness[0].category_name
             label = "Right" if label == "Left" else "Left"
             cv2.putText(frame, label, (points[0][0], points[0][1] + 30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
         
+
         cv2.imshow("Hand Tracking", frame)
         #Escape by pressing Esc or q
         if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
