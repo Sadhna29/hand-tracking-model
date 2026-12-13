@@ -67,11 +67,12 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
             cv2.putText(frame, label, (points[0][0], points[0][1] + 30),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
         
-
+        #imshow shows the frame in a window
         cv2.imshow("Hand Tracking", frame)
-        #Escape by pressing Esc or q
+        # Wait 1ms for kep press, keep the key code and if it's q or Esc then break
         if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
             break
 
+#stop using the camera + closes window
 cap.release()
 cv2.destroyAllWindows()
