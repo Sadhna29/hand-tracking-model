@@ -45,9 +45,10 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as landmarker:
 
         h, w, _ = frame.shape
 
-        # run the model
+        # format the image (colour channels + pixel array format for MediaPipe)
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+        #runs the model in milliseconds
         result=landmarker.detect_for_video(image, int(time.time() * 1000))
 
         #Draw results
